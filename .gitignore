@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+node_modules/
+*.zip
+# real prospect data must never be committed
+prospects/
+data/
+*.csv
+
+# internal drafts and post context, never published
+POST-CONTEXT.md
+post/
