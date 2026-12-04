@@ -3,7 +3,7 @@
 Fichier unique pour travailler le post et le design dans Claude Code.
 Le texte du post est en anglais. Les titres de ce brief sont en français.
 
-> **MISE À JOUR du 4 décembre 2026 (Madrid).** Le post a été publié le 3 décembre à 14h32 avec **12 bots** (pas 6). Le texte exact, le mot-clé (**TEAM**) et la liste sont dans `post/published-2026-12-03.md`. Le repo contient maintenant les 12 bots dans l'ordre du post (`bots/01-ad-radar` à `bots/12-crm-logger`). Le reste de ce fichier décrit la version à 6 bots (draft v3): les noms "Warm-up", "Multichannel Relay" et "Reply Handler" n'existent plus comme bots. Warm-up est devenu la skill `warm-before-connect` du Copywriter et `linkedin-safe-limits` est dans Campaign QA. Les skills Expandi à référencer sont maintenant dans `shared/expandi-skills.md`. Version Grok Bot prête à importer: `grok-bot/`.
+> **MISE À JOUR du 4 décembre 2026 (Madrid), soir.** Le post a été publié le 3 décembre avec **12 bots**, mot-clé **TEAM** (`post/published-2026-12-03.md`). Le repo a été reconstruit sur le modèle des repos de Jules (hiring-5-agents): un `skills/NN-name/SKILL.md` par bot, branché sur le ColdIQ MCP (bots 01-04, 06, 07) et sur Expandi par référence (08-11), packaging plugin (`.grok-plugin`, `.claude-plugin`, `.cursor-plugin`, `.mcp.json`, `install.sh`), docs dans `docs/`, appels à vérifier dans `VERIFY.md`. Tout ce qui suit décrit l'ancienne version à 6 bots: les chemins `bots/` et `shared/` n'existent plus.
 
 Compte: Julien Lieben (ColdIQ). Post en anglais. Brief et iterations en français.
 Statut au 2 décembre 2026 (heure de Madrid): draft v3 prêt, repo des 6 bots prêt en local, visuels générés rejetés. Julien design et itère ici (Claude Code / Paper). Rien n'a été posté ni poussé sur GitHub.

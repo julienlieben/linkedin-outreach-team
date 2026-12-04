@@ -1,53 +1,33 @@
-# Import the 12 bots into Grok Bot
+# Load the 12 bots into Grok Bot (one paste per bot)
 
-What is here:
+Do step 1 of the README first (connect the ColdIQ MCP). Then, for each bot:
 
-- `prompts/NN-name.md`: one short prompt per bot (405 to 453 characters), meant for the bot's profile description.
-- `ALL-PROMPTS.md`: the same 12 prompts in one file, to copy from.
-- `bots.json`: the same data (name, title, built around, prompt) as JSON, in case you want to script the setup.
-- Full instructions and skills for each bot stay in `../bots/NN-name/`.
+1. Create a new Bot in Grok Bot. Name it as in the table (so "Next bot" lines match) and set the title.
+2. Paste the whole `SKILL.md` of that bot as your first message to it, and ask it to remember it as its instructions. One file, one paste: nothing else to add.
+3. Check the MCP is reachable from that bot: ask it "call `get_credit_balance` on the ColdIQ MCP". If it cannot, the bot still works on its fallback and says so.
+
+Start with 02, 04, 08, 09 and 11 (the minimal path in the README).
+
+| # | Name | Title | Paste this file |
+|---|---|---|---|
+| 01 | Ad Radar | Companies running ads right now on LinkedIn | `skills/01-ad-radar/SKILL.md` |
+| 02 | Hiring Radar | Companies hiring SDRs or growth roles | `skills/02-hiring-radar/SKILL.md` |
+| 03 | Local Finder | Shops, clinics and agencies by city | `skills/03-local-finder/SKILL.md` |
+| 04 | Profiler | The right people at every account | `skills/04-profiler/SKILL.md` |
+| 05 | Engagers | People who like and comment on posts in your niche | `skills/05-engagers/SKILL.md` |
+| 06 | Email Finder | Verified work emails | `skills/06-email-finder/SKILL.md` |
+| 07 | Phone Finder | Mobile numbers | `skills/07-phone-finder/SKILL.md` |
+| 08 | Copywriter | A first DM based on a real detail | `skills/08-copywriter/SKILL.md` |
+| 09 | Follow-up | The next messages, each with a new angle | `skills/09-follow-up/SKILL.md` |
+| 10 | Multichannel | LinkedIn and email in the same sequence | `skills/10-multichannel/SKILL.md` |
+| 11 | Campaign QA | Your campaign scored against a 20% reply rate | `skills/11-campaign-qa/SKILL.md` |
+| 12 | CRM Logger | Every contact and reply in your CRM | `skills/12-crm-logger/SKILL.md` |
+
+`bots.json` has the same table as data, in case you script the setup. It is a plain data file, not an official Grok Bot import format.
 
 ## Honest limits
 
-- I could not verify that Grok Bot has a native import format for a bot or a template, so there is no one-click import file. The steps below are copy and paste. `bots.json` is a plain data file, not an official Grok Bot import format.
-- I could not verify the maximum length of the profile description field. The prompts are kept under 500 characters to be safe. If your field allows more, paste the "System instructions" from `bots/NN-name/bot.md` too.
-- The bots do not come with connections to Adyntel, PredictLeads, Openmart, folk, Prospeo, FullEnrich, Expandi or ColdIQ. If you connect a tool to a bot, the bot can use it. If not, you paste the data in.
-
-## What each bot can do before you connect anything
-
-See the table "What works today, and what needs a connected tool" in the main README, and the real test in `../examples/real-run-2026-12-04.md`. Short version: Hiring Radar, Profiler, Copywriter, Follow-up, Campaign QA (preflight) and CRM Logger (table or CSV) are useful with public data only. Email Finder, Phone Finder and Local Finder need a connected tool. Multichannel needs a verified email.
-
-Connectors seen in the Grok Bot plugin catalog on Dec 4, 2026 (not installed, not tested): FullEnrich and folk. Not found in the catalog: Adyntel, PredictLeads, Openmart, Prospeo, Expandi.
-
-## Steps (about 2 minutes per bot)
-
-1. Create a new bot in Grok Bot. Name it exactly as in the table below, so the "Handoff to ..." lines make sense.
-2. Set the title to the "Title" column.
-3. Paste the content of `prompts/NN-name.md` into the profile description.
-4. Optional but better: paste the "System instructions" section of `bots/NN-name/bot.md` into the bot's instructions, and add each `bots/NN-name/skills/*/SKILL.md` as a skill (or paste them into the instructions if skills are not available).
-5. Repeat for the 12 bots, in order. Start with Profiler and Copywriter if you want to test first.
-6. Test with the fictional example in `bots/NN-name/examples.md`.
-
-| # | Name | Title |
-|---|---|---|
-| 1 | Ad Radar | Companies running ads right now on LinkedIn |
-| 2 | Hiring Radar | Companies hiring SDRs or growth roles |
-| 3 | Local Finder | Shops, clinics and agencies by city |
-| 4 | Profiler | The right people at every account |
-| 5 | Engagers | People who like and comment on posts in your niche |
-| 6 | Email Finder | Verified work emails |
-| 7 | Phone Finder | Mobile numbers |
-| 8 | Copywriter | A first DM based on a real detail |
-| 9 | Follow-up | The next messages, each with a new angle |
-| 10 | Multichannel | LinkedIn and email in the same sequence |
-| 11 | Campaign QA | Your campaign scored against a 20% reply rate |
-| 12 | CRM Logger | Every contact and reply in your CRM |
-
-## Sharing
-
-If Grok Bot lets you share a bot as a template, share the 12 bots after you tested them. I could not verify this feature, so check it in the app.
-
-## Rules to keep
-
-- A human approves every message before it is sent. No bot sends, calls or texts.
-- Do not paste real prospect data into the example files. Examples are fictional.
+- No one-click Grok Bot template link is published for this team yet. If you share the 12 bots as templates after testing them, add the links here.
+- The ColdIQ MCP calls in each SKILL.md are taken from ColdIQ's public agent repos and have not been run from this repo yet. See `../VERIFY.md`.
+- Expandi skills (bots 08-11) are not included. Install them from Expandi if you want them (`../docs/expandi-skills.md`); the bots work without them.
+- Test with the fictional examples in `../docs/examples/`. Never paste real prospect data into files you share.

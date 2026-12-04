@@ -1,0 +1,12 @@
+{
+  "name": "linkedin-outreach-team",
+  "displayName": "LinkedIn Outreach Team (12 agents)",
+  "version": "1.0.0",
+  "description": "12 AI agents for LinkedIn outreach through the hosted ColdIQ MCP. Sign in with your ColdIQ account on first connect; no API key needed. Drafts only: a human approves every send.",
+  "author": { "name": "ColdIQ" },
+  "homepage": "https://coldiq.com",
+  "license": "MIT",
+  "category": "productivity",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

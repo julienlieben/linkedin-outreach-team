@@ -46,7 +46,7 @@ Grab them for free 👇
 
 ## Notes for the repo
 
-- The 12 operators above are the 12 bots in `bots/`, in the same order and with the same names.
+- The 12 operators above are the 12 bots in `skills/`, in the same order and with the same names.
 - "Bigger accounts get better reply rates" is a principle in the post without a number. This repo does not add a number to it, and no bot relies on it. Check it against the Expandi study before anyone quotes it.
-- Warm-up and Reply Handler (from the earlier 6-bot and 7-bot versions) are not in the 12. Their useful parts moved into Copywriter (`warm-before-connect`) and Campaign QA (`linkedin-safe-limits`).
-- The post says "Grab them for free". The link goes in the first comment, as in the earlier plan. See `post/commenter-dm.md` for the DM to send to people who comment TEAM.
+- Warm-up and Reply Handler (from the earlier 6-bot and 7-bot versions) are not in the 12. Their useful parts moved into Copywriter (warm actions) and Campaign QA (safe limits, in `docs/playbooks/11-campaign-qa.md`).
+- The post says "Grab them for free". The link goes in the first comment, as in the earlier plan. See `post/commenter-dm.md` for the first-comment text and the short DM.

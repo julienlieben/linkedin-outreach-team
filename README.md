@@ -1,65 +1,93 @@
 # LinkedIn Outreach Team: 12 Grok Bots
 
-Twelve specialized Grok Bots that run a LinkedIn outreach pipeline together, from finding the right accounts to logging every reply in your CRM. Each bot owns one job and hands the prospect to the next one. A human approves every message before it goes out.
+12 bots for LinkedIn outreach, one job each, from the Dec 3, 2026 post "Grok Bot just changed LinkedIn outreach forever". Built by ColdIQ. Data through the hosted ColdIQ MCP. Copy rules from Expandi's study of 100,000+ LinkedIn conversations. Every message stays a draft until a human approves it.
 
-Built by ColdIQ. The Expandi stats come from Expandi's study of 100,000+ LinkedIn conversations. This repo is the free download behind Julien Lieben's LinkedIn post of Dec 3, 2026 ("Grok Bot just changed LinkedIn outreach forever"). The text of that post is in [post/published-2026-12-03.md](post/published-2026-12-03.md).
+Works in Grok Bot, Grok Build, Claude Code, Cursor and Codex.
+
+## Minimal path (start here)
+
+Five bots that work first. 02 and 04 need only the ColdIQ MCP; 08, 09 and 11 need nothing.
+
+| Step | Bot | Example |
+|---|---|---|
+| 1 | [02 Hiring Radar](skills/02-hiring-radar/SKILL.md) | `/02-hiring-radar B2B SaaS, 20-200 employees, US and Europe, hiring SDRs in the last 30 days` |
+| 2 | [04 Profiler](skills/04-profiler/SKILL.md) | `/04-profiler the 5 best accounts above, find the VP Sales or Head of Sales` |
+| 3 | [08 Copywriter](skills/08-copywriter/SKILL.md) | `/08-copywriter first DM for these 3, our offer: we build outbound systems for B2B teams` |
+| 4 | [09 Follow-up](skills/09-follow-up/SKILL.md) | `/09-follow-up 2 follow-ups for the approved DMs` |
+| 5 | [11 Campaign QA](skills/11-campaign-qa/SKILL.md) | `/11-campaign-qa preflight these drafts` |
+
+In Grok Bot, send the same line to the bot without the slash name. You read and approve every draft, then send it yourself.
+
+## Install in 2 steps
+
+### 1. Connect the ColdIQ MCP
+
+Server URL: `https://mcp.coldiq.com/mcp`. It signs in with your ColdIQ account (OAuth). No API key to paste, nothing secret in this repo.
+
+- **Grok Bot**: in a chat, ask `Add this MCP server: https://mcp.coldiq.com/mcp` and sign in when asked.
+- **Claude Code**: `claude mcp add --transport http coldiq https://mcp.coldiq.com/mcp` (or open Claude Code in this folder: `.mcp.json` is here).
+- **Cursor**: Settings > MCP > Add server with that URL, or `./install.sh cursor` (copies `install/cursor-mcp.json`).
+- **Codex**: add `install/codex-config.toml` to `~/.codex/config.toml`, then `codex mcp login coldiq`.
+
+### 2. Load the bots
+
+- **Grok Bot**: one Bot per agent, one paste each: its `SKILL.md`. See [grok-bot/IMPORT.md](grok-bot/IMPORT.md).
+- **Grok Build**: `grok plugin install [REPO_URL]` (bundles the 12 skills and the ColdIQ MCP).
+- **Claude Code**: `./install.sh claude` copies the 12 skills to `~/.claude/skills/`.
+- **Cursor**: `./install.sh cursor` writes them to `.cursor/rules/`.
+- **Codex**: `./install.sh codex` writes one `AGENTS.md`.
+
+Optional: Expandi's skills and MCP for bots 08-11 ([docs/expandi-skills.md](docs/expandi-skills.md)), folk for bot 12.
 
 ## The 12 operators
 
-Same order and names as in the post. The tool in brackets is the data source or product each bot is designed around. The bots do not connect to those tools by themselves (see "What this repo does not do").
-
-| # | Bot | Built around | Job |
+| # | Bot | What it does | Runs on |
 |---|---|---|---|
-| 1 | [Ad Radar](bots/01-ad-radar/bot.md) | Adyntel | Companies running ads right now on LinkedIn |
-| 2 | [Hiring Radar](bots/02-hiring-radar/bot.md) | PredictLeads | Companies hiring SDRs or growth roles |
-| 3 | [Local Finder](bots/03-local-finder/bot.md) | Openmart | Shops, clinics and agencies by city |
-| 4 | [Profiler](bots/04-profiler/bot.md) | ColdIQ x folk | The right people at every account |
-| 5 | [Engagers](bots/05-engagers/bot.md) | ColdIQ | People who like and comment on posts in your niche |
-| 6 | [Email Finder](bots/06-email-finder/bot.md) | Prospeo | Verified work emails |
-| 7 | [Phone Finder](bots/07-phone-finder/bot.md) | FullEnrich | Mobile numbers |
-| 8 | [Copywriter](bots/08-copywriter/bot.md) | Expandi | A first DM based on a real detail (and the warm actions before it) |
-| 9 | [Follow-up](bots/09-follow-up/bot.md) | Expandi | The next messages, each with a new angle |
-| 10 | [Multichannel](bots/10-multichannel/bot.md) | Expandi | LinkedIn and email in the same sequence |
-| 11 | [Campaign QA](bots/11-campaign-qa/bot.md) | Expandi | Your campaign scored against a 20% reply rate |
-| 12 | [CRM Logger](bots/12-crm-logger/bot.md) | folk | Every contact and reply in your CRM |
+| 1 | [Ad Radar (Adyntel)](skills/01-ad-radar/SKILL.md) | Companies running ads right now on LinkedIn | ColdIQ MCP (Adyntel) |
+| 2 | [Hiring Radar (PredictLeads)](skills/02-hiring-radar/SKILL.md) | Companies hiring SDRs or growth roles | ColdIQ MCP (PredictLeads, TheirStack) |
+| 3 | [Local Finder (Openmart)](skills/03-local-finder/SKILL.md) | Shops, clinics and agencies by city | ColdIQ MCP (Openmart) |
+| 4 | [Profiler (ColdIQ x folk)](skills/04-profiler/SKILL.md) | The right people at every account | ColdIQ MCP (people data, LinkedIn), folk optional |
+| 5 | [Engagers (ColdIQ)](skills/05-engagers/SKILL.md) | People who like and comment on posts in your niche | An engagement export (endpoint to confirm) |
+| 6 | [Email Finder (Prospeo)](skills/06-email-finder/SKILL.md) | Verified work emails | ColdIQ MCP (email waterfall) |
+| 7 | [Phone Finder (FullEnrich)](skills/07-phone-finder/SKILL.md) | Mobile numbers | ColdIQ MCP (phone waterfall) |
+| 8 | [Copywriter (Expandi)](skills/08-copywriter/SKILL.md) | A first DM based on a real detail | Nothing; Expandi skills optional |
+| 9 | [Follow-up (Expandi)](skills/09-follow-up/SKILL.md) | The next messages, each with a new angle | Nothing; Expandi skills optional |
+| 10 | [Multichannel (Expandi)](skills/10-multichannel/SKILL.md) | LinkedIn and email in the same sequence | Expandi (LinkedIn), Instantly through ColdIQ MCP (email) |
+| 11 | [Campaign QA (Expandi)](skills/11-campaign-qa/SKILL.md) | Your campaign scored against a 20% reply rate | Nothing for preflight; Expandi results for the scorecard |
+| 12 | [CRM Logger (folk)](skills/12-crm-logger/SKILL.md) | Every contact and reply in your CRM | folk MCP or API; CSV without it |
 
-## What works today, and what needs a connected tool
+Each bot is one `SKILL.md` (2-3 KB): Runs on, What you ask for first, How you work (exact tool calls), What you return, Next bot, Rules.
 
-Tested on real companies on Dec 4, 2026, read-only and send-nothing. Full anonymized run: [examples/real-run-2026-12-04.md](examples/real-run-2026-12-04.md).
+## What works today, and what needs another tool
 
-These are templates. They are not wired to any tool. "Out of the box" means the bot did its job on public pages with web search and web fetch only.
+Honest status on Dec 4, 2026. The public-data column was tested on real companies ([docs/real-run-2026-12-04.md](docs/real-run-2026-12-04.md)). The ColdIQ MCP calls come from ColdIQ's public agent repos and **have not been run from this repo yet** ([VERIFY.md](VERIFY.md)).
 
-| # | Bot | Out of the box (public data) | Needs a connector for | Verdict in the test |
-|---|---|---|---|---|
-| 1 | Ad Radar | Yes, for a named list of companies, via the public LinkedIn Ad Library | Finding new advertisers at scale (Adyntel) | ok |
-| 2 | Hiring Radar | Yes, for a named list, via careers pages and public job boards | Finding new companies at scale (PredictLeads) | good |
-| 3 | Local Finder | No reliable public substitute | Local business lists (Openmart) | not used (B2B ICP) |
-| 4 | Profiler | Yes, from team pages, company posts, events, press | Bigger lists and fresher people data | ok |
-| 5 | Engagers | Barely: public post pages show few comments and no titles | Engagement exports with titles (ColdIQ or similar) | weak |
-| 6 | Email Finder | No. It never guesses an address | Verified emails (Prospeo or another finder) | needs tool |
-| 7 | Phone Finder | No | Phone numbers (FullEnrich) | needs tool |
-| 8 | Copywriter | Yes | Nothing | good |
-| 9 | Follow-up | Yes | Nothing | good |
-| 10 | Multichannel | Writes the email only when a verified address exists | A verified email (from bot 6) | blocked without bot 6 |
-| 11 | Campaign QA | Preflight yes. Scorecard needs results | Campaign results (Expandi or your tool) | good (preflight) |
-| 12 | CRM Logger | Yes, as a table and CSV you import | Writing into the CRM (folk) | ok |
+| Bot | Through the ColdIQ MCP | Without it (public data, tested) | Still needs |
+|---|---|---|---|
+| 01 Ad Radar | Ad search by keyword or domain (Adyntel) | Named companies only, LinkedIn Ad Library | |
+| 02 Hiring Radar | Discovery of hiring companies (PredictLeads, TheirStack) | Named companies only, public job boards | |
+| 03 Local Finder | Local lists and people (Openmart) | Not useful | Skip for non-local ICPs |
+| 04 Profiler | People search, enrichment, recent posts | Works, slower (team pages, posts, press) | folk to skip existing contacts (optional) |
+| 05 Engagers | No engagers endpoint confirmed | Partial: public pages show some comments, no titles | An engagement export |
+| 06 Email Finder | Email waterfall and verification | Nothing (no guessing) | |
+| 07 Phone Finder | Phone waterfall | Nothing | |
+| 08 Copywriter | Not needed | Works | Expandi skills optional |
+| 09 Follow-up | Not needed | Works | Expandi skills optional |
+| 10 Multichannel | Email leads into a paused Instantly campaign | Drafts only | Expandi for the LinkedIn steps, a verified email |
+| 11 Campaign QA | Not needed | Preflight works | Expandi (or pasted counts) for the scorecard |
+| 12 CRM Logger | Dedup play only | Table and CSV | folk to write records |
 
-In short: bots 2, 4, 8, 9, 11 and 12 are useful today with public data. Bots 1 and 5 are partly useful. Bots 3, 6, 7 and 10 need a connected tool to do anything real.
+## Cost guardrails
 
-## Key principles (from the post)
+Every bot that calls the MCP follows the same rules (in each SKILL.md):
 
-- Reach out on a trigger, like a job change (+21.5%).
-- Open with a finding from your own data (+27.1%).
-- Like and comment before you connect (+30.2% acceptance).
-- Personalize with one real detail (+54.7% replies).
-- Keep your messages under 150 characters (+22% replies).
-- Ask one easy question, and skip the calendar link.
-- Follow up at least twice (+42% replies).
-- Bring a new angle every time, never "just checking in".
-- Add email when LinkedIn goes quiet (+13.8% replies).
-- Bigger accounts get better reply rates (no number in the post, none added here).
+- Above 10 rows or 25 credits, it shows the row count, sources and estimated credits (from `dry_run`, `estimate_only` or the live price in `get_endpoint_details`), and waits for your yes.
+- It reads an endpoint's parameters with `get_endpoint_details` before the first call. No guessed parameters.
+- It never invents a fact, email, number or signal. Missing is reported as missing.
 
-All numbers live in one place: [shared/benchmarks.md](shared/benchmarks.md). Nothing else in this repo is presented as a performance stat.
+## Human approval gate
+
+No bot sends, posts, connects, calls or texts. Copywriter, Follow-up and Multichannel write drafts with `approval.status: pending`. You edit, approve and send from your own LinkedIn tool or inbox. Email and Phone Finder only run for people you approved for that channel. Multichannel loads leads into paused campaigns only. CRM Logger writes only after you approve the records.
 
 ## How a prospect moves through the team
 
@@ -95,103 +123,54 @@ flowchart LR
     Q -.-> L
 ```
 
-- Bots 1, 2, 3 and 5 find accounts or people. Use one or several, depending on your offer.
-- Bots 6 and 7 are optional enrichment. Phone is only for a short list of the best prospects.
-- Campaign QA appears twice on purpose: it checks drafts before the human approves them (preflight) and scores the campaign afterwards (scorecard).
-- CRM Logger runs alongside the whole pipeline (dotted lines) and writes down what happened.
+- Bots 1, 2, 3 and 5 find accounts or people. Use the ones that fit your offer.
+- Bots 6 and 7 are optional. Phone is for a short list only.
+- Campaign QA runs twice: preflight on drafts, scorecard after sending.
+- One YAML record per prospect passes from bot to bot: [docs/handoff-schema.md](docs/handoff-schema.md). Each bot writes only its own block.
 
-## How bots hand off a prospect
+## Key principles (from the post)
 
-Bots do not talk to each other through hidden channels. They pass one record, a short YAML block, defined in [shared/handoff-schema.md](shared/handoff-schema.md).
+- Reach out on a trigger, like a job change (+21.5%).
+- Open with a finding from your own data (+27.1%).
+- Like and comment before you connect (+30.2% acceptance).
+- Personalize with one real detail (+54.7% replies).
+- Keep your messages under 150 characters (+22% replies).
+- Ask one easy question, and skip the calendar link.
+- Follow up at least twice (+42% replies).
+- Bring a new angle every time, never "just checking in".
+- Add email when LinkedIn goes quiet (+13.8% replies).
+- Bigger accounts get better reply rates (no number in the post, none added here).
 
-- Each bot reads the whole record and writes only its own block.
-- Each bot ends its message with `Handoff to <next bot>:` followed by the record.
-- The `stage` field says where the prospect is.
-- If a bot is missing something, it sends the record back with a note, instead of guessing.
+All numbers live in [docs/benchmarks.md](docs/benchmarks.md), sourced from Expandi's study.
 
-You can run the handoff by pasting the record from one bot into the next, or by keeping the records in a file, a spreadsheet or a CRM note.
+## Data and GDPR
 
-## Human approval gate
-
-No bot sends, calls or texts anyone. The Copywriter, Follow-up and Multichannel bots produce drafts with `approval.status: pending`. A human reviews each one, edits if needed, and sets `approved` before anything goes out, from the human's own LinkedIn tool or inbox. The Campaign QA bot checks drafts but does not approve them. Email Finder and Phone Finder only work on prospects a human approved for that channel. CRM Logger writes to a CRM only after the human approves the records.
-
-Keep it that way. It protects your account, your brand and the people you contact.
-
-## Install
-
-### As Grok Bot bots
-
-The ready-to-paste version is in [grok-bot/](grok-bot/IMPORT.md): one short prompt per bot, sized for a profile description, plus the steps. Short version:
-
-1. In Grok Bot, create one bot per operator, in order. Use the names above.
-2. Paste the short prompt from `grok-bot/prompts/<NN-name>.md` into the bot's profile description.
-3. For the full behavior, also paste the "System instructions" from `bots/<NN-name>/bot.md`, and add each `skills/*/SKILL.md` as a skill (or paste it into the bot's instructions if skills are not available in your setup).
-4. Keep the names so the `Handoff to ...` lines make sense.
-
-### As Claude Code agents or skills
-
-- Copy each `bots/<NN-name>/bot.md` to `.claude/agents/` (the front matter already has `name` and `description`).
-- Copy each skill folder from `bots/<NN-name>/skills/` into `.claude/skills/`. Each `SKILL.md` follows the Agent Skills format: front matter with `name` and `description`, then instructions.
-
-### In Cursor or any other agent tool
-
-Paste the system instructions into an agent or project rule, and the skills into your skills folder or as additional rules. The files are plain Markdown.
-
-### Optional: Expandi skills
-
-Expandi publishes its own agent skills. This repo links to them and explains how to install them, and does not copy them. See [shared/expandi-skills.md](shared/expandi-skills.md).
-
-## Using it, step by step
-
-1. Pick your source. Ad Radar, Hiring Radar, Local Finder or Engagers: tell the bot your offer and ICP, and paste or connect data. Get accounts or people with a dated signal.
-2. Give them to the Profiler. Get scored prospect records.
-3. Decide, per prospect, which channels you allow (`approval_channels`). Then Email Finder, and Phone Finder for the best prospects, if you have those tools connected.
-4. Give the records to the Copywriter. Do the warm actions, review the drafts, edit and approve.
-5. Send the approved first message from your own tool. Give the sent records to Follow-up. Approve each follow-up.
-6. If there is no reply, Multichannel drafts the email. Approve it.
-7. Give your results to Campaign QA. Fix the one lever it points at, then run the next batch.
-8. Give everything to CRM Logger. Approve the records, then paste or import them into your CRM.
-
-## What this repo does not do
-
-- It does not connect to LinkedIn, Expandi, ColdIQ, folk, Adyntel, PredictLeads, Openmart, Prospeo, FullEnrich or any email service. The bots draft and plan. If you connect a tool to your Grok Bot, the bot can use it. If not, you paste the data in. You or your tools act.
-- It does not guarantee results. The stats are lifts reported in Expandi's study of 100,000+ LinkedIn conversations. Your results depend on your audience, offer and account.
-- It does not give legal advice. Check the rules on outreach, email, calls and texts in the countries you contact.
-- Volume ranges in Campaign QA (`linkedin-safe-limits`) are conservative guidance, not Expandi statistics and not official LinkedIn numbers. LinkedIn changes its limits.
+- Bots 01-07 process personal data (names, roles, work emails, phone numbers). Under the GDPR you are the controller: have a lawful basis (usually legitimate interest, documented), collect only what you will use, and tell people where you got their data when you first contact them.
+- Honor every opt-out at once. Campaign QA and CRM Logger stop all outreach to anyone who says no.
+- Phone and SMS rules differ by country, and many countries restrict cold calls to mobiles. Check before calling. Not legal advice.
+- Data flows through the ColdIQ MCP and its providers under your ColdIQ account. This repo stores nothing: `.gitignore` blocks `prospects/`, `data/` and `*.csv`. Never commit real prospect data.
+- Delete lists you no longer use. Do not keep personal data longer than the campaign needs.
 
 ## Repo layout
 
 ```
-linkedin-outreach-team/
-├── README.md
-├── LICENSE
-├── POST-CONTEXT.md             brief for the post and its design (French)
-├── shared/
-│   ├── handoff-schema.md
-│   ├── benchmarks.md
-│   └── expandi-skills.md
-├── examples/                   real-run-2026-12-04.md (anonymized real test)
-├── post/                       published post, drafts, DM for commenters
-├── grok-bot/                   short prompts and import steps for Grok Bot
-└── bots/
-    ├── 01-ad-radar/            bot.md, examples.md, skills/
-    ├── 02-hiring-radar/
-    ├── 03-local-finder/
-    ├── 04-profiler/
-    ├── 05-engagers/
-    ├── 06-email-finder/
-    ├── 07-phone-finder/
-    ├── 08-copywriter/
-    ├── 09-follow-up/
-    ├── 10-multichannel/
-    ├── 11-campaign-qa/
-    └── 12-crm-logger/
+.grok-plugin/ .claude-plugin/ .cursor-plugin/   plugin manifests
+.mcp.json                                       ColdIQ MCP
+install.sh, install/                            Claude Code, Cursor, Codex install
+skills/NN-name/SKILL.md                         the 12 bots, one file each
+grok-bot/                                       one-paste import for Grok Bot
+docs/handoff-schema.md                          the record bots pass on
+docs/benchmarks.md                              Expandi numbers, sourced
+docs/expandi-skills.md                          Expandi skills, by link
+docs/examples/NN-name.md                        fictional example per bot
+docs/playbooks/NN-name.md                       longer method notes per bot
+docs/real-run-2026-12-04.md                     real test, anonymized
+VERIFY.md                                       MCP calls to confirm
+post/                                           the post, drafts, first comment
 ```
-
-Every `bots/*/examples.md` uses a fictional prospect and fictional demo data. `examples/real-run-2026-12-04.md` is a real run with people and companies replaced by placeholders.
 
 ## Credits
 
-- Stats: Expandi's study of 100,000+ LinkedIn conversations.
-- Built by ColdIQ.
-- License: MIT. See [LICENSE](LICENSE).
+- Stats: Expandi's study of 100,000+ LinkedIn conversations. Expandi skills are linked, not copied.
+- Install layout and MCP pattern adapted from ColdIQ's `hiring-5-agents` (MIT).
+- Built by ColdIQ. License: MIT, see [LICENSE](LICENSE).

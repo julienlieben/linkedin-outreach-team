@@ -1,0 +1,8 @@
+{
+  "name": "linkedin-outreach-team",
+  "description": "12 AI agents for LinkedIn outreach, from signals to CRM. Data through the hosted ColdIQ MCP (https://mcp.coldiq.com/mcp). Drafts only: a human approves every send.",
+  "author": { "name": "ColdIQ", "url": "https://coldiq.com" },
+  "homepage": "https://coldiq.com",
+  "license": "MIT",
+  "keywords": ["linkedin", "outreach", "prospecting", "sales", "coldiq", "mcp"]
+}
