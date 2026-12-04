@@ -7,8 +7,9 @@ All companies below are fictional.
 **Ad Radar output (abridged):**
 
 ```yaml
-- company: "Northpath (fictional)"
-  linkedin_url: "https://example.invalid/company/northpath"
+- account:
+    name: "Northpath (fictional)"
+    linkedin_company_url: "https://example.invalid/company/northpath"
   signals:
     - type: "ad_activity"
       detail: "Running ads promoting an SDR onboarding webinar"
@@ -16,7 +17,8 @@ All companies below are fictional.
       seen_on: "2026-12-01"
       timing: "new in the last 30 days"
   angle_idea: "Ramping new SDRs"
-- company: "Brightlane (fictional)"
+- account:
+    name: "Brightlane (fictional)"
   signals:
     - type: "ad_activity"
       detail: "Long-running ads for a pricing page"

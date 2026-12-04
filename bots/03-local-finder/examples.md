@@ -7,14 +7,16 @@ All businesses below are fictional.
 **Local Finder output (abridged):**
 
 ```yaml
-- company: "Clinica Mar (fictional)"
+- account:
+    name: "Clinica Mar (fictional)"
   signals:
     - type: "local_business"
       detail: "Independent physiotherapy clinic, Valencia, has website and online booking page"
       source: "pasted by user"
       seen_on: "2026-12-01"
   suggested_seat: "Owner / practice manager (Profiler to verify)"
-- company: "FisioPlus (fictional)"
+- account:
+    name: "FisioPlus (fictional)"
   signals:
     - type: "local_business"
       detail: "Part of a 12-location chain"

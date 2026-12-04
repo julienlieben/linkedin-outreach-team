@@ -12,6 +12,9 @@ description: Turn a list of post likers and commenters into structured prospect 
 - Post or creator they engaged with
 - Date
 
+## Keyword-only comments
+If the post asked people to comment a word (for example to get a free resource), a comment with only that word is a request for the resource. List these separately. They are not a reason to start a sales sequence.
+
 ## Rank the engagement
 1. Substantive comment (adds a view or a question)
 2. Short comment

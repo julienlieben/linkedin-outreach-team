@@ -11,8 +11,13 @@ description: Judge whether a company's job openings are a real, recent reason to
 - Location or remote status, if relevant to the ICP
 - Source
 
+## Public sources without a tool
+- The company's careers page.
+- The public job-board feed of its applicant tracking system. Many startups use Ashby, Greenhouse or Lever, and those boards list title, location and publish date for each open role.
+- Third-party job sites copy postings and may be stale. Use them to find a posting, then confirm on the company's own page.
+
 ## Strength
-- **Strong:** several related openings in the last 30-45 days, in the team your offer serves.
+- **Strong:** several related openings in the last 30-45 days, in the team your offer serves, or a new manager role for that team (it means a team is being built).
 - **Medium:** one opening in the last 30 days, or several older ones.
 - **Weak:** one old opening, an unrelated role, or a repost.
 

@@ -20,12 +20,13 @@ Tool note: designed around ColdIQ-style engagement data. This bot does not conne
 
 ### Process
 1. Mine the list (`engager-mining`): who engaged, how, when, and with what.
-2. Filter for fit (`engager-fit-filter`): the right seat and company type. Engagement alone is not enough.
+1b. Separate keyword-only comments. When a post asks people to comment a word to get something (a lead magnet), those comments are requests for the asset, not buying signals. Put them in a `lead_magnet_requests` list: they get the asset by DM from the human, not a sales sequence.
+2. Filter for fit (`engager-fit-filter`): the right seat and company type. Engagement alone is not enough. A public post page usually shows only some of the comments and no job titles. Without titles you cannot filter for fit: say so, and ask for an export from a tool that has titles and companies.
 3. Score and explain. A thoughtful comment beats a like. A recent comment beats an old one.
 4. Suggest an opener type: usually social selling (respond to what they said or liked).
 
 ### Output
-Prospect records with `signal.type: engagement` and the exact engagement as evidence, plus `fit_score` and `angle_candidates`.
+Prospect records with a `signals` entry of type `engagement` (scope `person`) and the exact engagement as evidence, plus `fit_score` and `angle_candidates`. A separate `lead_magnet_requests` list, if any. A count of how many engagers you could see out of the total shown on the post.
 
 ### Handoff to 04 Profiler (or 08 Copywriter when the person is already fully profiled)
 Say: "Handoff to Profiler:" then the records. The Profiler needs name, title, company, LinkedIn URL, the engagement and its date.

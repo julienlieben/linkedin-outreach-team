@@ -2,7 +2,7 @@
 
 What is here:
 
-- `prompts/NN-name.md`: one short prompt per bot (420 to 471 characters), meant for the bot's profile description.
+- `prompts/NN-name.md`: one short prompt per bot (405 to 453 characters), meant for the bot's profile description.
 - `ALL-PROMPTS.md`: the same 12 prompts in one file, to copy from.
 - `bots.json`: the same data (name, title, built around, prompt) as JSON, in case you want to script the setup.
 - Full instructions and skills for each bot stay in `../bots/NN-name/`.
@@ -12,6 +12,12 @@ What is here:
 - I could not verify that Grok Bot has a native import format for a bot or a template, so there is no one-click import file. The steps below are copy and paste. `bots.json` is a plain data file, not an official Grok Bot import format.
 - I could not verify the maximum length of the profile description field. The prompts are kept under 500 characters to be safe. If your field allows more, paste the "System instructions" from `bots/NN-name/bot.md` too.
 - The bots do not come with connections to Adyntel, PredictLeads, Openmart, folk, Prospeo, FullEnrich, Expandi or ColdIQ. If you connect a tool to a bot, the bot can use it. If not, you paste the data in.
+
+## What each bot can do before you connect anything
+
+See the table "What works today, and what needs a connected tool" in the main README, and the real test in `../examples/real-run-2026-12-04.md`. Short version: Hiring Radar, Profiler, Copywriter, Follow-up, Campaign QA (preflight) and CRM Logger (table or CSV) are useful with public data only. Email Finder, Phone Finder and Local Finder need a connected tool. Multichannel needs a verified email.
+
+Connectors seen in the Grok Bot plugin catalog on Dec 4, 2026 (not installed, not tested): FullEnrich and folk. Not found in the catalog: Adyntel, PredictLeads, Openmart, Prospeo, Expandi.
 
 ## Steps (about 2 minutes per bot)
 

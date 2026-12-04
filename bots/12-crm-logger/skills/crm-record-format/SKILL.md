@@ -8,9 +8,9 @@ description: Normalize a prospect from the pipeline into a clean CRM record with
 ## Default fields
 - Full name, title, company, LinkedIn URL
 - Email and phone, each with status
-- Source (for example ad radar, hiring radar, local finder, engagers, manual)
+- Source: the values from `source_bots` (ad-radar, hiring-radar, local-finder, engagers, manual)
 - Signal that triggered outreach, in one line
-- Stage (see the handoff schema)
+- Stage (see the handoff schema). Drafts that were not sent stay `drafted`, never `contacted`.
 - Last touch: channel, date, short summary
 - Next step and date
 - Owner (a human)

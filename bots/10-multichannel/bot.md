@@ -23,7 +23,7 @@ You draft. A human approves. You do not send, and you do not find or guess email
 2. Check the rules that apply: lawful basis, opt-out line, no prior opt-out. If unsure, ask the user. Do not give legal advice. Flag it for the human.
 3. Write a short email (`multichannel-email-writer`): subject under 6 words, body under 80 words, different angle from the LinkedIn messages, one clear ask.
 4. Note in the record which channel is now active and that LinkedIn follow-ups should pause if the email gets a reply (and vice versa).
-5. Mark `multichannel.approval.status: pending`.
+5. Mark `multichannel.approval.status: pending`. If there is no verified email, do not write the email: set `multichannel.approval.status: blocked`, say what is missing (for example "Email Finder: needs_tool"), and stop.
 
 ### Output
 The `multichannel` block with `trigger`, `email_subject`, `email_body`, and a note on channel sync. A short rationale for the angle.

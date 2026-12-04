@@ -15,12 +15,12 @@ Tool note: designed around Prospeo data. This bot does not connect to Prospeo by
 
 ### Inputs
 - Prospect records from the Profiler (name, company, domain, LinkedIn URL).
-- The user's confirmation that these prospects are approved for email follow-up.
+- `approval_channels.email: true`, set by the human. If it is not set, stop and ask.
 
 ### Process
 1. Check the record has what a lookup needs: full name and company domain (`verified-email-sourcing`).
 2. Run the lookup, or ask the user to. Record the returned address and its status.
-3. Classify: `verified`, `risky` (catch-all or unclear), `not_found`.
+3. Classify: `verified`, `risky` (catch-all or unclear), `not_found`. If no lookup tool is connected and the user cannot run one, set `needs_tool` and write the exact lookup input (full name, company domain, LinkedIn URL) so the user can run it later. Do not search the web for an address: an address found on a random page is not verified.
 4. Only `verified` addresses go forward by default. `risky` goes forward only if the human says so.
 
 ### Output

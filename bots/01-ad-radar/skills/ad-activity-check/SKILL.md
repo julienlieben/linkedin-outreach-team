@@ -12,6 +12,12 @@ description: Turn raw LinkedIn ad activity into a dated, evidence-backed buying 
 - Number of ads, if known
 - Source of the data
 
+## Public source without a tool
+- LinkedIn Ad Library: search by advertiser name, open the ad detail page. Some ads show "Paid for by", run dates, impressions range and targeting (mostly ads shown in the EU). Many show none of these.
+- Name search is noisy. A company named after a common word or a place returns many unrelated advertisers. Match the advertiser name and logo to the company page, and the "Paid for by" entity when shown. Otherwise mark "ambiguous, not found".
+- Record the ad detail URL as the source, and `source_type: public`.
+- If no dates are shown, write `published_on: unknown`. Do not infer a start date.
+
 ## Reading the signal
 - **New in the last 30 days:** a campaign just started. Best timing.
 - **Running for months:** steady investment. Reach out around what they keep promoting.

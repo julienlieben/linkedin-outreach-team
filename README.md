@@ -23,6 +23,29 @@ Same order and names as in the post. The tool in brackets is the data source or 
 | 11 | [Campaign QA](bots/11-campaign-qa/bot.md) | Expandi | Your campaign scored against a 20% reply rate |
 | 12 | [CRM Logger](bots/12-crm-logger/bot.md) | folk | Every contact and reply in your CRM |
 
+## What works today, and what needs a connected tool
+
+Tested on real companies on Dec 4, 2026, read-only and send-nothing. Full anonymized run: [examples/real-run-2026-12-04.md](examples/real-run-2026-12-04.md).
+
+These are templates. They are not wired to any tool. "Out of the box" means the bot did its job on public pages with web search and web fetch only.
+
+| # | Bot | Out of the box (public data) | Needs a connector for | Verdict in the test |
+|---|---|---|---|---|
+| 1 | Ad Radar | Yes, for a named list of companies, via the public LinkedIn Ad Library | Finding new advertisers at scale (Adyntel) | ok |
+| 2 | Hiring Radar | Yes, for a named list, via careers pages and public job boards | Finding new companies at scale (PredictLeads) | good |
+| 3 | Local Finder | No reliable public substitute | Local business lists (Openmart) | not used (B2B ICP) |
+| 4 | Profiler | Yes, from team pages, company posts, events, press | Bigger lists and fresher people data | ok |
+| 5 | Engagers | Barely: public post pages show few comments and no titles | Engagement exports with titles (ColdIQ or similar) | weak |
+| 6 | Email Finder | No. It never guesses an address | Verified emails (Prospeo or another finder) | needs tool |
+| 7 | Phone Finder | No | Phone numbers (FullEnrich) | needs tool |
+| 8 | Copywriter | Yes | Nothing | good |
+| 9 | Follow-up | Yes | Nothing | good |
+| 10 | Multichannel | Writes the email only when a verified address exists | A verified email (from bot 6) | blocked without bot 6 |
+| 11 | Campaign QA | Preflight yes. Scorecard needs results | Campaign results (Expandi or your tool) | good (preflight) |
+| 12 | CRM Logger | Yes, as a table and CSV you import | Writing into the CRM (folk) | ok |
+
+In short: bots 2, 4, 8, 9, 11 and 12 are useful today with public data. Bots 1 and 5 are partly useful. Bots 3, 6, 7 and 10 need a connected tool to do anything real.
+
 ## Key principles (from the post)
 
 - Reach out on a trigger, like a job change (+21.5%).
@@ -122,7 +145,7 @@ Expandi publishes its own agent skills. This repo links to them and explains how
 
 1. Pick your source. Ad Radar, Hiring Radar, Local Finder or Engagers: tell the bot your offer and ICP, and paste or connect data. Get accounts or people with a dated signal.
 2. Give them to the Profiler. Get scored prospect records.
-3. Optional: Email Finder, then Phone Finder for the best prospects.
+3. Decide, per prospect, which channels you allow (`approval_channels`). Then Email Finder, and Phone Finder for the best prospects, if you have those tools connected.
 4. Give the records to the Copywriter. Do the warm actions, review the drafts, edit and approve.
 5. Send the approved first message from your own tool. Give the sent records to Follow-up. Approve each follow-up.
 6. If there is no reply, Multichannel drafts the email. Approve it.
@@ -147,6 +170,7 @@ linkedin-outreach-team/
 │   ├── handoff-schema.md
 │   ├── benchmarks.md
 │   └── expandi-skills.md
+├── examples/                   real-run-2026-12-04.md (anonymized real test)
 ├── post/                       published post, drafts, DM for commenters
 ├── grok-bot/                   short prompts and import steps for Grok Bot
 └── bots/
@@ -164,7 +188,7 @@ linkedin-outreach-team/
     └── 12-crm-logger/
 ```
 
-Every `examples.md` uses a fictional prospect and fictional demo data.
+Every `bots/*/examples.md` uses a fictional prospect and fictional demo data. `examples/real-run-2026-12-04.md` is a real run with people and companies replaced by placeholders.
 
 ## Credits
 

@@ -7,7 +7,8 @@ All companies below are fictional.
 **Hiring Radar output (abridged):**
 
 ```yaml
-- company: "Northpath (fictional)"
+- account:
+    name: "Northpath (fictional)"
   signals:
     - type: "hiring"
       detail: "3 open SDR roles, posted over the last 3 weeks"
@@ -16,7 +17,8 @@ All companies below are fictional.
       strength: "strong"
   implied_angle: "Ramping new SDRs"
   suggested_seat: "Head of Sales / VP Sales (Profiler to verify)"
-- company: "Brightlane (fictional)"
+- account:
+    name: "Brightlane (fictional)"
   signals:
     - type: "hiring"
       detail: "1 SDR role, posted 4 months ago"

@@ -13,7 +13,7 @@ prospect_id: "ex-0001"
 fictional: true
 stage: profiled
 owner: "demo user"
-source_bot: "hiring-radar"
+source_bots: ["hiring-radar"]
 signals:
   - type: "job_change"
     detail: "Started as VP Sales about 7 weeks ago"

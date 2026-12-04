@@ -10,7 +10,7 @@ All people and companies below are fictional.
 - prospect_id: "ex-0002"
   fictional: true
   stage: sourced
-  source_bot: "engagers"
+  source_bots: ["engagers"]
   signals:
     - type: "engagement"
       detail: "Commented on a post about SDR ramp time: 'Week one decides everything for us.'"
