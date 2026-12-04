@@ -3,6 +3,8 @@
 Fichier unique pour travailler le post et le design dans Claude Code.
 Le texte du post est en anglais. Les titres de ce brief sont en français.
 
+> **MISE À JOUR du 4 décembre 2026 (Madrid).** Le post a été publié le 3 décembre à 14h32 avec **12 bots** (pas 6). Le texte exact, le mot-clé (**TEAM**) et la liste sont dans `post/published-2026-12-03.md`. Le repo contient maintenant les 12 bots dans l'ordre du post (`bots/01-ad-radar` à `bots/12-crm-logger`). Le reste de ce fichier décrit la version à 6 bots (draft v3): les noms "Warm-up", "Multichannel Relay" et "Reply Handler" n'existent plus comme bots. Warm-up est devenu la skill `warm-before-connect` du Copywriter et `linkedin-safe-limits` est dans Campaign QA. Les skills Expandi à référencer sont maintenant dans `shared/expandi-skills.md`. Version Grok Bot prête à importer: `grok-bot/`.
+
 Compte: Julien Lieben (ColdIQ). Post en anglais. Brief et iterations en français.
 Statut au 2 décembre 2026 (heure de Madrid): draft v3 prêt, repo des 6 bots prêt en local, visuels générés rejetés. Julien design et itère ici (Claude Code / Paper). Rien n'a été posté ni poussé sur GitHub.
 
@@ -192,7 +194,7 @@ Crédit à garder (dans le post, déjà en ligne 2; dans le repo, déjà dans le
 | Cible positive reply rate | 7.5% | Campaign QA |
 | Cible connection acceptance | 33% | Campaign QA |
 
-Les fourchettes de volume quotidien dans Warm-up (`bots/02-warm-up/skills/linkedin-safe-limits/SKILL.md`) sont un **conseil conservateur ColdIQ**, pas des stats Expandi et pas des limites officielles LinkedIn. À garder étiqueté comme tel.
+Les fourchettes de volume quotidien dans Warm-up (`bots/11-campaign-qa/skills/linkedin-safe-limits/SKILL.md`) sont un **conseil conservateur ColdIQ**, pas des stats Expandi et pas des limites officielles LinkedIn. À garder étiqueté comme tel.
 
 Sophie (Expandi) a déjà signalé: ne pas appeler Expandi "a LinkedIn tool". C'est une plateforme GTM LinkedIn & Email.
 
