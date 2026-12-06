@@ -14,7 +14,7 @@
     "built_around": "PredictLeads",
     "title": "Companies hiring SDRs or growth roles",
     "instructions_file": "skills/02-hiring-radar/SKILL.md",
-    "bytes": 2978,
+    "bytes": 3132,
     "status_2026_12_06": "tested via ColdIQ MCP: works"
   },
   {
@@ -41,8 +41,8 @@
     "built_around": "ColdIQ",
     "title": "People who like and comment on posts in your niche",
     "instructions_file": "skills/05-engagers/SKILL.md",
-    "bytes": 2499,
-    "status_2026_12_06": "endpoint exists, not tested (~35 credits/post)"
+    "bytes": 3433,
+    "status_2026_12_06": "tested via ColdIQ MCP (harvestapi post comments/reactions): works"
   },
   {
     "number": 6,
@@ -59,8 +59,8 @@
     "built_around": "FullEnrich",
     "title": "Mobile numbers",
     "instructions_file": "skills/07-phone-finder/SKILL.md",
-    "bytes": 2283,
-    "status_2026_12_06": "tested via ColdIQ MCP: partial (no number under budget)"
+    "bytes": 2910,
+    "status_2026_12_06": "tested via ColdIQ MCP: works (tiered; hit depends on the person)"
   },
   {
     "number": 8,
@@ -104,7 +104,7 @@
     "built_around": "folk",
     "title": "Every contact and reply in your CRM",
     "instructions_file": "skills/12-crm-logger/SKILL.md",
-    "bytes": 2384,
-    "status_2026_12_06": "needs folk MCP (not on ColdIQ MCP)"
+    "bytes": 3706,
+    "status_2026_12_06": "dedup verified on ColdIQ MCP; folk write path from docs, not run"
   }
 ]

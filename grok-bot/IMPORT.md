@@ -28,8 +28,9 @@ Start with 02, 04, 08, 09 and 11 (the minimal path in the README).
 ## Honest limits
 
 - No one-click Grok Bot template link is published for this team yet. If you share the 12 bots as templates after testing them, add the links here.
-- The ColdIQ MCP calls in bots 01-07 were run on one small real case each on Dec 6, 2026 (6.93 credits in total). 05 Engagers was not run (about 35 credits per post), and 07 found no number under budget. See `../VERIFY.md` and `../docs/real-run-2026-12-06-mcp.md`.
+- The ColdIQ MCP calls in bots 01-07 were run on one small real case each on Dec 6, 2026 (8.3 credits in total). 05 Engagers uses HarvestAPI post comments and reactions (about 1 credit a post). 07 found a mobile for one of two people. See `../VERIFY.md` and `../docs/real-run-2026-12-06-mcp.md`.
 - The Grok Bot must see the ColdIQ MCP: if `get_credit_balance` fails, connect it in that bot's chat first.
-- folk is not on the ColdIQ MCP. For 12 CRM Logger, connect the folk MCP, or use the CSV.
+- folk is not on the ColdIQ MCP. 12 CRM Logger writes through the folk MCP (`https://mcp.folk.app/mcp`), whose tools are taken from folk's docs and not yet run from this repo, or HubSpot or Attio through the ColdIQ MCP. Without a CRM it returns a table and a CSV.
+- Bots 05 and 12 are a little over 3 KB: still one paste each.
 - Expandi skills (bots 08-11) are not included. Install them from Expandi if you want them (`../docs/expandi-skills.md`); the bots work without them.
 - Test with the fictional examples in `../docs/examples/`. Never paste real prospect data into files you share.

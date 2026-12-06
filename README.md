@@ -47,7 +47,7 @@ Optional: Expandi's skills and MCP for bots 08-11 ([docs/expandi-skills.md](docs
 | 2 | [Hiring Radar (PredictLeads)](skills/02-hiring-radar/SKILL.md) | Companies hiring SDRs or growth roles | ColdIQ MCP (LinkedIn Jobs, TheirStack) |
 | 3 | [Local Finder (Openmart)](skills/03-local-finder/SKILL.md) | Shops, clinics and agencies by city | ColdIQ MCP (Openmart) |
 | 4 | [Profiler (ColdIQ x folk)](skills/04-profiler/SKILL.md) | The right people at every account | ColdIQ MCP (people data, LinkedIn posts), folk MCP optional |
-| 5 | [Engagers (ColdIQ)](skills/05-engagers/SKILL.md) | People who like and comment on posts in your niche | ColdIQ MCP (`extract_post_engagement`, ~35 credits a post) or an export |
+| 5 | [Engagers (ColdIQ)](skills/05-engagers/SKILL.md) | People who like and comment on posts in your niche | ColdIQ MCP (HarvestAPI post comments and reactions, ~1 credit a post) |
 | 6 | [Email Finder (Prospeo)](skills/06-email-finder/SKILL.md) | Verified work emails | ColdIQ MCP (email waterfall) |
 | 7 | [Phone Finder (FullEnrich)](skills/07-phone-finder/SKILL.md) | Mobile numbers | ColdIQ MCP (phone waterfall) |
 | 8 | [Copywriter (Expandi)](skills/08-copywriter/SKILL.md) | A first DM based on a real detail | Nothing; Expandi skills optional |
@@ -60,7 +60,7 @@ Each bot is one `SKILL.md` (2-3 KB): Runs on, What you ask for first, How you wo
 
 ## What works today, and what needs another tool
 
-Honest status on Dec 6, 2026. The ColdIQ MCP column was run on one small real case per bot ([docs/real-run-2026-12-06-mcp.md](docs/real-run-2026-12-06-mcp.md), 6.93 credits in total). The public-data column was tested on Dec 4 ([docs/real-run-2026-12-04.md](docs/real-run-2026-12-04.md)). Every call and its status: [VERIFY.md](VERIFY.md).
+Honest status on Dec 6, 2026. The ColdIQ MCP column was run on one small real case per bot ([docs/real-run-2026-12-06-mcp.md](docs/real-run-2026-12-06-mcp.md), 8.3 credits in total). The public-data column was tested on Dec 4 ([docs/real-run-2026-12-04.md](docs/real-run-2026-12-04.md)). Every call and its status: [VERIFY.md](VERIFY.md).
 
 | Bot | Through the ColdIQ MCP (tested Dec 6) | Without it (public data) | Still needs |
 |---|---|---|---|
@@ -68,14 +68,14 @@ Honest status on Dec 6, 2026. The ColdIQ MCP column was run on one small real ca
 | 02 Hiring Radar | Works: companies hiring SDRs, job URL and date (about 3.7 credits per company) | Named companies only, job boards | |
 | 03 Local Finder | Works: places, rating, staff names (3.13 per place; Google Maps 0.08) | Not useful | Paid step for owner contacts |
 | 04 Profiler | Works: people, profile, recent posts (under 1 credit per person) | Works, slower | folk MCP to skip existing contacts (optional) |
-| 05 Engagers | Endpoint exists, not tested (about 35 credits per post) | Partial: some comments, no titles | Budget, or an export |
+| 05 Engagers | Works: 46 commenters and 92 reactions with headline and comment text (about 1 credit a post; the dedicated tool is ~35) | Partial: some comments, no titles | Drop staff of the sender and the study partner |
 | 06 Email Finder | Works: found and verified (0.7 credits to verify; paid finders 3.5-35) | Nothing (no guessing) | |
-| 07 Phone Finder | Tool works; no number found under a 4-credit cap | Nothing | Budget (20-35 credits per number) |
+| 07 Phone Finder | Works: tiered. One of two people had a mobile in ColdIQ data (free); the other had none from 6 providers at a 35-credit cap, nothing charged | Nothing | Hit rate varies by person; paid tiers 3-35 credits per number found |
 | 08 Copywriter | Not needed | Works | Expandi skills optional |
 | 09 Follow-up | Not needed | Works | Expandi skills optional |
 | 10 Multichannel | Instantly endpoint exists (free), never called | Drafts only | Expandi for the LinkedIn steps, a verified email |
 | 11 Campaign QA | Not needed | Preflight works | Expandi (or pasted counts) for the scorecard |
-| 12 CRM Logger | No folk on the ColdIQ MCP (HubSpot and Attio only) | Table and CSV | folk MCP to write records |
+| 12 CRM Logger | Dedup play verified (free). No folk on the ColdIQ MCP; HubSpot and Attio endpoints exist | Table and CSV | folk MCP to write: written from folk's docs, not run (not connected) |
 
 Prices are the MCP's own figures. The test account has ColdIQ Unlimited, so people, email and phone answers from ColdIQ data cost 0 there; without it, ColdIQ data costs about 0.15 credits per person and paid sources their listed price.
 
