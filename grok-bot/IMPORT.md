@@ -4,7 +4,7 @@ Do step 1 of the README first (connect the ColdIQ MCP). Then, for each bot:
 
 1. Create a new Bot in Grok Bot. Name it as in the table (so "Next bot" lines match) and set the title.
 2. Paste the whole `SKILL.md` of that bot as your first message to it, and ask it to remember it as its instructions. One file, one paste: nothing else to add.
-3. Check the MCP is reachable from that bot: ask it "call `get_credit_balance` on the ColdIQ MCP". If it cannot, the bot still works on its fallback and says so.
+3. Check the MCP is reachable from that bot: ask it "call `get_credit_balance` on the ColdIQ MCP" (free). If it cannot, the bot still works on its fallback and says so.
 
 Start with 02, 04, 08, 09 and 11 (the minimal path in the README).
 
@@ -28,6 +28,8 @@ Start with 02, 04, 08, 09 and 11 (the minimal path in the README).
 ## Honest limits
 
 - No one-click Grok Bot template link is published for this team yet. If you share the 12 bots as templates after testing them, add the links here.
-- The ColdIQ MCP calls in each SKILL.md are taken from ColdIQ's public agent repos and have not been run from this repo yet. See `../VERIFY.md`.
+- The ColdIQ MCP calls in bots 01-07 were run on one small real case each on Dec 6, 2026 (6.93 credits in total). 05 Engagers was not run (about 35 credits per post), and 07 found no number under budget. See `../VERIFY.md` and `../docs/real-run-2026-12-06-mcp.md`.
+- The Grok Bot must see the ColdIQ MCP: if `get_credit_balance` fails, connect it in that bot's chat first.
+- folk is not on the ColdIQ MCP. For 12 CRM Logger, connect the folk MCP, or use the CSV.
 - Expandi skills (bots 08-11) are not included. Install them from Expandi if you want them (`../docs/expandi-skills.md`); the bots work without them.
 - Test with the fictional examples in `../docs/examples/`. Never paste real prospect data into files you share.

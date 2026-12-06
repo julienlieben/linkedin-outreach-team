@@ -5,7 +5,8 @@
     "built_around": "Adyntel",
     "title": "Companies running ads right now on LinkedIn",
     "instructions_file": "skills/01-ad-radar/SKILL.md",
-    "bytes": 2510
+    "bytes": 3014,
+    "status_2026_12_06": "tested via ColdIQ MCP: works"
   },
   {
     "number": 2,
@@ -13,7 +14,8 @@
     "built_around": "PredictLeads",
     "title": "Companies hiring SDRs or growth roles",
     "instructions_file": "skills/02-hiring-radar/SKILL.md",
-    "bytes": 2537
+    "bytes": 2978,
+    "status_2026_12_06": "tested via ColdIQ MCP: works"
   },
   {
     "number": 3,
@@ -21,7 +23,8 @@
     "built_around": "Openmart",
     "title": "Shops, clinics and agencies by city",
     "instructions_file": "skills/03-local-finder/SKILL.md",
-    "bytes": 2252
+    "bytes": 2725,
+    "status_2026_12_06": "tested via ColdIQ MCP: works"
   },
   {
     "number": 4,
@@ -29,7 +32,8 @@
     "built_around": "ColdIQ x folk",
     "title": "The right people at every account",
     "instructions_file": "skills/04-profiler/SKILL.md",
-    "bytes": 2698
+    "bytes": 2901,
+    "status_2026_12_06": "tested via ColdIQ MCP: works"
   },
   {
     "number": 5,
@@ -37,7 +41,8 @@
     "built_around": "ColdIQ",
     "title": "People who like and comment on posts in your niche",
     "instructions_file": "skills/05-engagers/SKILL.md",
-    "bytes": 2328
+    "bytes": 2499,
+    "status_2026_12_06": "endpoint exists, not tested (~35 credits/post)"
   },
   {
     "number": 6,
@@ -45,7 +50,8 @@
     "built_around": "Prospeo",
     "title": "Verified work emails",
     "instructions_file": "skills/06-email-finder/SKILL.md",
-    "bytes": 2180
+    "bytes": 2477,
+    "status_2026_12_06": "tested via ColdIQ MCP: works"
   },
   {
     "number": 7,
@@ -53,7 +59,8 @@
     "built_around": "FullEnrich",
     "title": "Mobile numbers",
     "instructions_file": "skills/07-phone-finder/SKILL.md",
-    "bytes": 2050
+    "bytes": 2283,
+    "status_2026_12_06": "tested via ColdIQ MCP: partial (no number under budget)"
   },
   {
     "number": 8,
@@ -61,7 +68,8 @@
     "built_around": "Expandi",
     "title": "A first DM based on a real detail",
     "instructions_file": "skills/08-copywriter/SKILL.md",
-    "bytes": 2534
+    "bytes": 2578,
+    "status_2026_12_06": "no tool needed"
   },
   {
     "number": 9,
@@ -69,7 +77,8 @@
     "built_around": "Expandi",
     "title": "The next messages, each with a new angle",
     "instructions_file": "skills/09-follow-up/SKILL.md",
-    "bytes": 2112
+    "bytes": 2156,
+    "status_2026_12_06": "no tool needed"
   },
   {
     "number": 10,
@@ -77,7 +86,8 @@
     "built_around": "Expandi",
     "title": "LinkedIn and email in the same sequence",
     "instructions_file": "skills/10-multichannel/SKILL.md",
-    "bytes": 2452
+    "bytes": 2563,
+    "status_2026_12_06": "needs Expandi; Instantly endpoint not called"
   },
   {
     "number": 11,
@@ -85,7 +95,8 @@
     "built_around": "Expandi",
     "title": "Your campaign scored against a 20% reply rate",
     "instructions_file": "skills/11-campaign-qa/SKILL.md",
-    "bytes": 2550
+    "bytes": 2594,
+    "status_2026_12_06": "no tool needed for preflight"
   },
   {
     "number": 12,
@@ -93,6 +104,7 @@
     "built_around": "folk",
     "title": "Every contact and reply in your CRM",
     "instructions_file": "skills/12-crm-logger/SKILL.md",
-    "bytes": 2290
+    "bytes": 2384,
+    "status_2026_12_06": "needs folk MCP (not on ColdIQ MCP)"
   }
 ]

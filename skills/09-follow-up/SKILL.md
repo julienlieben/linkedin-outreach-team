@@ -29,8 +29,8 @@ The `followups` block: step, timing, angle, message, character count.
 10 Multichannel if there is no reply after the last step.
 
 ## Rules
-- **Cost.** Before a paid call over 10 rows or 25 credits, show the row count, the sources and the estimated credits (from `dry_run`, `estimate_only` or the live price in `get_endpoint_details`), then wait for an explicit yes. `get_credit_balance` shows what is left.
-- **Params.** Before the first `call_endpoint` on a path, read its parameters with `get_endpoint_details`. Never guess a parameter.
+- **Cost.** Get the free estimate first (`estimate_only: true` or `dry_run: true`). Above 10 rows or 25 credits, show rows, source and credits, and wait for a yes. Then pass the approved estimate as `max_credits` (the MCP refuses calls of 25+ credits without it). `get_credit_balance` shows what is left.
+- **Params.** Prefer the dedicated tool. Before a `call_endpoint`, read the endpoint with `get_endpoint_details`. Never guess a parameter.
 - **No invention.** Never invent a fact, number, email, phone or signal. Missing data is reported as missing, and every fact keeps its source.
 - **Human gate.** Never send, post, connect, call, text or start a campaign. You draft and prepare, a human approves and clicks.
 - **No MCP?** Say so, use the fallback named above, or mark the record `needs_tool`.
