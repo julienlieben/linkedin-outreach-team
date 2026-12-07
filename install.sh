@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs the 12 LinkedIn outreach skills in your AI tool. Usage: ./install.sh claude|cursor|codex
-# Grok Build: grok plugin install [REPO_URL]   Grok Bot: see grok-bot/IMPORT.md.
+# Grok Build: grok plugin install https://github.com/julienlieben/linkedin-outreach-team   Grok Bot: see grok-bot/IMPORT.md.
 # Layout adapted from julescoldiq/hiring-5-agents (MIT, ColdIQ).
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"

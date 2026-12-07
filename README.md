@@ -32,7 +32,7 @@ Server URL: `https://mcp.coldiq.com/mcp`. It signs in with your ColdIQ account (
 ### 2. Load the bots
 
 - **Grok Bot**: one Bot per agent, one paste each: its `SKILL.md`. See [grok-bot/IMPORT.md](grok-bot/IMPORT.md).
-- **Grok Build**: `grok plugin install [REPO_URL]` (bundles the 12 skills and the ColdIQ MCP).
+- **Grok Build**: `grok plugin install https://github.com/julienlieben/linkedin-outreach-team` (bundles the 12 skills and the ColdIQ MCP).
 - **Claude Code**: `./install.sh claude` copies the 12 skills to `~/.claude/skills/`.
 - **Cursor**: `./install.sh cursor` writes them to `.cursor/rules/`.
 - **Codex**: `./install.sh codex` writes one `AGENTS.md`.
@@ -60,7 +60,7 @@ Each bot is one `SKILL.md` (2-3 KB): Runs on, What you ask for first, How you wo
 
 ## What works today, and what needs another tool
 
-Honest status on Dec 6, 2026. The ColdIQ MCP column was run on one small real case per bot ([docs/real-run-2026-12-06-mcp.md](docs/real-run-2026-12-06-mcp.md), 8.3 credits in total). The public-data column was tested on Dec 4 ([docs/real-run-2026-12-04.md](docs/real-run-2026-12-04.md)). Every call and its status: [VERIFY.md](VERIFY.md).
+Honest status on Dec 6, 2026. The ColdIQ MCP column was run on one small real case per bot ([docs/real-run-2026-12-06-mcp.md](docs/real-run-2026-12-06-mcp.md), 8.3 credits in total). The public-data column was tested on Dec 4 ([docs/real-run-2026-12-04.md](docs/real-run-2026-12-04.md)).
 
 | Bot | Through the ColdIQ MCP (tested Dec 6) | Without it (public data) | Still needs |
 |---|---|---|---|
@@ -169,8 +169,6 @@ docs/examples/NN-name.md                        fictional example per bot
 docs/playbooks/NN-name.md                       longer method notes per bot
 docs/real-run-2026-12-04.md                     public-data test, anonymized
 docs/real-run-2026-12-06-mcp.md                 ColdIQ MCP test, anonymized
-VERIFY.md                                       every MCP call, verified or not
-post/                                           the post, drafts, first comment
 ```
 
 ## Credits
